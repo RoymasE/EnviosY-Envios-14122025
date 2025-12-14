@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>PalomaMensajera</title>
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            header{
+                height: 150px;
+
+            }
+            html{
+                background-color: #66ff66;
+
+
+            }
+
+            div{
+                padding: 20%;
+                width: 50%;
+            }
+
+            .A1{
+                background-color: #ffffff;
+                border: black solid 1px;
+
+            }
+            .A2{
+                background-color: #ffffff;
+                border: black solid 1px;
+
+            }
+            
+            
+            
+            label{
+                background-color: #99ffcc;
+                
+                
+            }
+               input{
+                background-color: #99ffcc;
+                
+                
+            }
+            textarea{
+                background-color: #99ffcc;
+                
+            }
+            
+        </style>
+        <script>
+            function Delete1() {
+                document.getElementById("Frut1").value = " ";
+                document.getElementById("Frut2").value = " ";
+                document.getElementById("Frut3").value = " ";
+                document.getElementById("Frut4").value = " ";
+
+            }
+            
+           
+
+
+        </script>
+    </head>
+    <body>
+        <header>
+         
+
+        </header>
+        <main>
+            <div>
+                <p>This is the  e-mail maked for the project</p>
+                <div class="A1">
+                    <p>---email----</p>
+                    <p id="Frut0">/111/</p>
+                    <br>
+                    <br>
+                    <label>/Name/</label>
+                    <input type="text" id="Frut1">
+                    <br>
+                    <br>
+                    <label>/E-Mail/</label>
+                    <input type="email" id="Frut2">
+                    <br>
+                    <br>
+                    <label>/Subject/</label>
+                    <input type="text" id="Frut3">
+                    <br>
+                    <br>
+                    <label>/Comment/</label>
+                    <textarea id="Frut4" rows="6" cols="50"></textarea>
+                    <br>
+                    <br>
+                    <button type="button">[submit]</button>
+                    <button type="button" onclick="Delete1()">[delete]</button>
+                </div>
+
+                <div class="A2">
+                    <p>---This is your emils----</p>
+
+
+                    <p>---email----</p>
+                    <p id="Frut0">/111/</p>
+                    <br>
+                    <br>
+                    <label>/To/</label>
+                    <label  id="FrutA">...</label>
+                    <br>
+                    <br>
+                    <label>/origin E-Mail/</label>
+                    <label  id="Frut2"> ...</label>
+                    <br>
+                    <br>
+                    <label>/Subject/</label>
+                    <label id="Frut3">...<label> 
+                            <br>
+                            <br>
+                            <label>/Comment/</label>
+                            <label  id="Frut4">...</label>
+                            <br>
+                            <br>
+
+                            </div> 
+
+
+
+                            </main>
+                            <footer></footer>
+                            <script>
+
+                                let hora = new Date().toLocaleDateString();
+
+                                document.getElementById("Frut0").innerHTML = '/' + hora + '/';
+
+                            </script>
+                            </body>
+                            </html>

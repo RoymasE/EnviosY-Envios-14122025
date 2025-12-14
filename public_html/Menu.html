@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            .body{
+                padding: 450px;
+                background-color: #00ff00;
+                
+                
+            }
+            
+            .M2{
+                background-color: #ffcccc;
+                border: 1px solid  #000099;
+                
+            }
+            
+            ul li a{
+                text-decoration: none;
+                
+            }
+            
+            ul li :hover{
+                background-color: #ff6633;
+                color: white;
+            }
+            
+        </style>
+    </head>
+    <body>
+        <div class="body">
+        <div class="M2">
+            <h2>----------Lista Relevante--------- </h2>
+            <nav>
+                <ul>
+                    <li><a href="index_1.html">ChatA</a></li>
+                    <li><a href="index1.html">CorreoA</a></li>
+                    <li><a href="otromas.html">ReguistroA</a></li>
+                 
+                        <li><a href="Correo.html">CorreoB</a></li>
+                        
+                          <li><a href="#">Close</a></li>
+                          <li id="F1"><a href="#">By Abominable Inteliging</a></li>
+                </ul>
+                
+            </nav>
+            
+        </div>
+        </div>
+        <script>
+            const caja1 = document.getElementById("F1");
+            caja1.addEventListener("click",()=>{
+                caja1.innerHTML = `<li id="F1"><a href="#">By Abominable Inteliging</a>
+<ul>
+<li><a href="l1.html">ProjectoIA1</a></li>
+        <li><a href="#">ProjectoIA2</a></li>
+</ul>        
+
+</li>`;
+                
+                
+            })
+;            
+        </script>
+    </body>
+</html>

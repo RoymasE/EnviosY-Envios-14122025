@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chat - estilo messenger antiguo</title>
+  <style>
+    :root{
+      --bg:#eef3f8;
+      --panel:#ffffff;
+      --accent:#2b86ff;
+      --accent-dark:#246bdb;
+      --muted:#9aa7b2;
+      --me:#daf1ff;
+      --you:#ffffff;
+      font-family: Inter, 'Helvetica Neue', Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);display:flex;align-items:center;justify-content:center;height:100vh}
+
+    /* Contenedor principal */
+    .app{width:980px;height:640px;background:linear-gradient(180deg,#f7fbff 0,#eef6ff 100%);border-radius:12px;box-shadow:0 10px 30px rgba(20,40,60,0.12);display:grid;grid-template-columns:280px 1fr;overflow:hidden}
+
+    /* Barra lateral */
+    .sidebar{background:var(--panel);padding:18px;border-right:1px solid rgba(15,40,80,0.04)}
+    .brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+    .logo{width:36px;height:36px;border-radius:6px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .title{font-weight:700;font-size:15px}
+    .contacts{margin-top:8px}
+    .contact{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;cursor:pointer}
+    .contact:hover{background:rgba(40,90,200,0.04)}
+    .avatar{width:42px;height:42px;border-radius:50%;background:#ccd8e6;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+    .meta{font-size:13px}
+    .name{font-weight:600}
+    .last{color:var(--muted);font-size:12px}
+
+    /* Panel de chat */
+    .chat{display:flex;flex-direction:column;background:transparent}
+    .chat-header{display:flex;align-items:center;gap:12px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.6),transparent);border-bottom:1px solid rgba(15,40,80,0.04)}
+    .chat-header .avatar-lg{width:46px;height:46px;border-radius:50%;background:#ccd8e6;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+    .chat-header .info{display:flex;flex-direction:column}
+    .chat-header .info .name{font-weight:700}
+    .chat-header .info .status{font-size:12px;color:var(--muted)}
+
+    .messages{flex:1;padding:18px;overflow:auto;display:flex;flex-direction:column;gap:12px;background-image:linear-gradient(transparent 0, transparent 56px), radial-gradient(circle at 20% 10%, rgba(0,0,0,0.01) 0, transparent 20px);}
+    .msg{max-width:68%;padding:10px 12px;border-radius:10px;box-shadow:0 1px 0 rgba(10,20,30,0.03);font-size:14px}
+    .msg.you{align-self:flex-start;background:var(--you);border:1px solid rgba(10,20,30,0.02)}
+    .msg.me{align-self:flex-end;background:var(--me)}
+    .msg .time{display:block;font-size:11px;color:var(--muted);margin-top:6px;text-align:right}
+    .msg-row{display:flex;gap:10px}
+    .msg-row.you{align-items:flex-start}
+    .msg-row.me{align-items:flex-end;justify-content:flex-end}
+    .msg .photo{width:36px;height:36px;border-radius:50%;flex-shrink:0;overflow:hidden}
+
+    /* Input area */
+    .composer{padding:12px;border-top:1px solid rgba(15,40,80,0.04);display:flex;gap:10px;align-items:center;background:var(--panel)}
+    .input{flex:1;display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:20px;background:#f2f6fa;border:1px solid rgba(10,20,30,0.03)}
+    .input input{border:0;outline:none;background:transparent;font-size:14px;width:100%}
+    .send{background:var(--accent);color:#fff;padding:8px 12px;border-radius:16px;border:0;cursor:pointer}
+    .send:active{transform:translateY(1px)}
+
+    /* pequeños detalles */
+    .muted{color:var(--muted);font-size:13px}
+
+    /* Responsive pequeño */
+    @media (max-width:980px){.app{width:100%;height:100vh;border-radius:0}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">M</div><div class="title">Messenger Retro</div></div>
+
+      <div class="contacts">
+        <div class="contact" data-name="Ana" onclick="openChat('Persona1')">
+          <div class="avatar">A</div>
+          <div class="meta"><div class="name">Ana</div><div class="last">Último: Especificar 1</div></div>
+        </div>
+        <div class="contact" data-name="Carlos" onclick="openChat('Persona2')">
+          <div class="avatar">C</div>
+          <div class="meta"><div class="name">Carlos</div><div class="last">Último: Especificar 2</div></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-header">
+        <div class="avatar-lg" id="chatAvatar">A</div>
+        <div class="info"><div class="name" id="chatName">Ana</div><div class="status" id="chatStatus">En línea</div></div>
+      </header>
+
+      <div class="messages" id="messages">
+        <!-- mensajes de ejemplo -->
+        <div class="msg-row you"><div class="avatar photo"> <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><rect width='36' height='36' fill='%23b7c9df'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='16' fill='white' font-family='Arial'>A</text></svg>" alt="avatar"></div><div class="msg you">Hola! ¿Cómo estás?<span class="time">10:03</span></div></div>
+        <div class="msg-row me"><div class="msg me">Bien, preparando el proyecto.<span class="time">10:04</span></div></div>
+      </div>
+
+      <div class="composer">
+        <div class="input"><input id="inputText" placeholder="Escribe un mensaje..." onkeydown="if(event.key==='Enter') sendMsg()"><button class="send" onclick="sendMsg()">Enviar</button></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // simple data de conversaciones (solo demo)
+    const convos = {
+      'Persona1': [
+        {who:'you',text:'Inicio',time:'10:03'},
+        {who:'me',text:'Extra',time:'10:04'}
+      ],
+      'Persona2': [
+        {who:'you',text:'Comentario 2 18/11/2025',time:'09:12'},
+        {who:'me',text:'Ressivido',time:'09:13'}
+      ]
+    };
+
+    let current = 'Persona1';
+
+    function formatTime(){
+      const d = new Date();
+      return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
+    }
+
+    function render(){
+      const box = document.getElementById('messages');
+      box.innerHTML='';
+      (convos[current]||[]).forEach(m=>{
+        const row = document.createElement('div');
+        row.className = 'msg-row '+(m.who==='me'?'me':'you');
+
+        if(m.who!=='me'){
+          const a = document.createElement('div');
+          a.className='avatar photo';
+          a.innerHTML = `<img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><rect width='36' height='36' fill='%23b7c9df'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='16' fill='white' font-family='Arial'>${current.charAt(0)}</text></svg>`;
+          row.appendChild(a);
+        }
+
+        const mdiv = document.createElement('div');
+        mdiv.className = 'msg '+(m.who==='me'?'me':'you');
+        mdiv.innerHTML = `${m.text}<span class='time'>${m.time}</span>`;
+        row.appendChild(mdiv);
+        box.appendChild(row);
+      });
+      box.scrollTop = box.scrollHeight;
+
+      document.getElementById('chatAvatar').textContent = current.charAt(0);
+      document.getElementById('chatName').textContent = current;
+    }
+
+    function openChat(name){
+      current = name;
+      render();
+    }
+
+    function sendMsg(){
+      const input = document.getElementById('inputText');
+      const text = input.value.trim();
+      if(!text) return;
+      const time = formatTime();
+      convos[current] = convos[current] || [];
+      convos[current].push({who:'me',text,time});
+      input.value='';
+      render();
+
+      // Simula respuesta automática
+      setTimeout(()=>{
+        convos[current].push({who:'you',text:'18/11/2025',time:formatTime()});
+        render();
+      },800);
+    }
+
+    // init
+    render();
+  </script>
+</body>
+</html>
